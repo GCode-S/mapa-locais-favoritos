@@ -9,6 +9,7 @@ export default function useWeather(lat: number, lon: number) {
 
   useEffect(() => {
     let mounted = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     setError(null);
 

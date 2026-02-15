@@ -153,7 +153,7 @@ export default function LandingPage() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 0.7 }}
         transition={{ delay: 1.6 }}
-        className="absolute bottom-6 text-xs"
+        className="m-5 bottom-6 text-xs"
       >
         © 2026 • Projeto técnico demonstrativo
       </motion.div>

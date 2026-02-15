@@ -10,14 +10,23 @@ export interface GeocodeResult {
 }
 
 async function fetchGeocode(query: string): Promise<GeocodeResult[]> {
-  if (query.length < 3) {
+  const normalizedQuery = query.trim();
+
+  if (normalizedQuery.length < 3) {
     return [];
   }
 
+  const queryParts = normalizedQuery.split(",").map((part) => part.trim());
+  const hasExplicitCity = queryParts.length > 1 && queryParts[1].length > 0;
+  const searchQuery = hasExplicitCity
+    ? normalizedQuery
+    : `${normalizedQuery}, Uberlândia, MG`;
+
   const res = await axios.get("https://nominatim.openstreetmap.org/search", {
     params: {
-      q: `${query}, Uberlândia`,
+      q: searchQuery,
       format: "json",
+      countrycodes: "br",
       addressdetails: 1,
       limit: 6,
     },

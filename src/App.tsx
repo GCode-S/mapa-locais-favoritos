@@ -13,13 +13,19 @@ function App(){
     // Inicializa dados locais (settings, favoritos e tema) na montagem do app
     try {
       loadSettings?.();
-    } catch {}
+    } catch {
+        // ignore
+    }
     try {
       loadFavorites?.();
-    } catch {}
+    } catch {
+      // ignore
+    }
     try {
       loadTheme?.();
-    } catch {}
+    } catch {
+      // ignore
+    }
   }, [loadSettings, loadFavorites, loadTheme]);
 
   return (

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { create } from "zustand";
 import db from "../lib/db";
 import type { FavoriteDB } from "../lib/db";
@@ -74,7 +75,8 @@ export const useMapStore = create<MapState>((set) => ({
         if (db && (db as any).settings) {
           (db as any).settings.put({ key: "offlineMode", value: next ? "true" : "false" });
         }
-      } catch (e) {
+
+      } catch {
         // ignore
       }
       return { isOfflineMode: next };
